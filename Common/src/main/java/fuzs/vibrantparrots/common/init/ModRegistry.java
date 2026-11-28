@@ -139,6 +139,8 @@ public class ModRegistry {
                         return optional.isPresent() ? Optional.of(optional.getAsInt()) : Optional.empty();
                     }))
             .build(VibrantParrots.id("egg_time"));
+    public static final DataAttachmentType<Entity, Boolean> FRESHLY_SPAWNED_ATTACHMENT_TYPE = DataAttachmentRegistry.<Boolean>entityBuilder()
+            .build(VibrantParrots.id("freshly_spawned"));
 
     public static void bootstrap() {
         // NO-OP

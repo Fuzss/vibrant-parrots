@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Parrot;
@@ -18,12 +17,17 @@ public class ParrotSpawningHandler {
     private static final int VANILLA_PARROT_VARIANTS = Parrot.Variant.values().length;
 
     public static void onEntityLoad(Entity entity, ServerLevel serverLevel, boolean isLoadedFromDisk, @Nullable MobSpawnType spawnReason) {
-        if (!isLoadedFromDisk && isValidForParrotConversion(entity, serverLevel, spawnReason)
-                && entity instanceof Mob mob) {
-            VibrantParrot parrot = mob.convertTo(ModRegistry.PARROT_ENTITY_TYPE.value(), false);
-            if (parrot != null) {
-                DifficultyInstance difficulty = serverLevel.getCurrentDifficultyAt(mob.blockPosition());
-                parrot.finalizeSpawn(serverLevel, difficulty, spawnReason, null);
+        if (!(entity instanceof Parrot parrot) || !ModRegistry.FRESHLY_SPAWNED_ATTACHMENT_TYPE.getOrDefault(entity,
+                Boolean.FALSE)) {
+            return;
+        }
+
+        ModRegistry.FRESHLY_SPAWNED_ATTACHMENT_TYPE.remove(entity);
+        if (!isLoadedFromDisk && isValidForParrotConversion(entity, serverLevel, spawnReason)) {
+            VibrantParrot converted = parrot.convertTo(ModRegistry.PARROT_ENTITY_TYPE.value(), false);
+            if (converted != null) {
+                DifficultyInstance difficulty = serverLevel.getCurrentDifficultyAt(parrot.blockPosition());
+                converted.finalizeSpawn(serverLevel, difficulty, spawnReason, null);
             }
         }
     }
@@ -33,8 +37,8 @@ public class ParrotSpawningHandler {
             return false;
         }
 
-        // Tamed parrots are re-created when dismounting a shoulder; make sure to never convert them.
-        if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
+        // Tamed or named parrots are a player's pet; make sure to never convert them.
+        if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame() || entity.hasCustomName()) {
             return false;
         }
 
