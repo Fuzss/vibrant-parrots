@@ -44,8 +44,14 @@ abstract class ParrotMixin extends ShoulderRidingEntity implements Bucketable {
         super(entityType, level);
     }
 
+    @Inject(method = "finalizeSpawn", at = @At("HEAD"))
+    public void finalizeSpawn(CallbackInfoReturnable<SpawnGroupData> callback) {
+        // Loading an entity from NBT does not call this, so this marks genuine spawns only.
+        ModRegistry.FRESHLY_SPAWNED_ATTACHMENT_TYPE.set(this, Boolean.TRUE);
+    }
+
     @ModifyVariable(method = "finalizeSpawn", at = @At("HEAD"), argsOnly = true)
-    private SpawnGroupData finalizeSpawn(SpawnGroupData groupData) {
+    public SpawnGroupData finalizeSpawn(SpawnGroupData groupData) {
         return groupData == null ? new AgeableMob.AgeableMobGroupData(true) : groupData;
     }
 
