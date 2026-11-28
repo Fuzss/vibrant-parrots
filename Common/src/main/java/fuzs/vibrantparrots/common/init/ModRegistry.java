@@ -25,10 +25,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.parrot.Parrot;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -119,11 +116,11 @@ public class ModRegistry {
             "dismounts_parrots");
 
     public static final DataAttachmentType<Entity, Optional<Holder<ParrotVariant>>> LEFT_SHOULDER_PARROT_ATTACHMENT_TYPE = DataAttachmentRegistry.<Optional<Holder<ParrotVariant>>>entityBuilder()
-            .defaultValue(EntityTypes.PLAYER.builtInRegistryHolder().key(), Optional.empty())
+            .defaultValue(EntityTypeIds.PLAYER, Optional.empty())
             .networkSynchronized(ParrotVariant.STREAM_CODEC.apply(ByteBufCodecs::optional), PlayerSet::nearEntity)
             .build(VibrantParrots.id("left_shoulder_parrot"));
     public static final DataAttachmentType<Entity, Optional<Holder<ParrotVariant>>> RIGHT_SHOULDER_PARROT_ATTACHMENT_TYPE = DataAttachmentRegistry.<Optional<Holder<ParrotVariant>>>entityBuilder()
-            .defaultValue(EntityTypes.PLAYER.builtInRegistryHolder().key(), Optional.empty())
+            .defaultValue(EntityTypeIds.PLAYER, Optional.empty())
             .networkSynchronized(ParrotVariant.STREAM_CODEC.apply(ByteBufCodecs::optional), PlayerSet::nearEntity)
             .build(VibrantParrots.id("right_shoulder_parrot"));
     public static final DataAttachmentType<Entity, OptionalInt> EGG_TIME_ATTACHMENT_TYPE = DataAttachmentRegistry.<OptionalInt>entityBuilder()
@@ -135,6 +132,8 @@ public class ModRegistry {
                         return optional.isPresent() ? Optional.of(optional.getAsInt()) : Optional.empty();
                     }))
             .build(VibrantParrots.id("egg_time"));
+    public static final DataAttachmentType<Entity, Boolean> FRESHLY_SPAWNED_ATTACHMENT_TYPE = DataAttachmentRegistry.<Boolean>entityBuilder()
+            .build(VibrantParrots.id("freshly_spawned"));
 
     public static void bootstrap() {
         // NO-OP

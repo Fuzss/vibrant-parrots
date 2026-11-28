@@ -16,14 +16,19 @@ public class ParrotSpawningHandler {
     private static final int VANILLA_PARROT_VARIANTS = Parrot.Variant.values().length;
 
     public static void onEntityLoad(Entity entity, ServerLevel serverLevel, boolean isLoadedFromDisk, @Nullable EntitySpawnReason spawnReason) {
-        if (!isLoadedFromDisk && isValidForParrotConversion(entity, serverLevel, spawnReason)
-                && entity instanceof Mob mob) {
+        if (!(entity instanceof Parrot parrot) || !ModRegistry.FRESHLY_SPAWNED_ATTACHMENT_TYPE.getOrDefault(entity,
+                Boolean.FALSE)) {
+            return;
+        }
+
+        ModRegistry.FRESHLY_SPAWNED_ATTACHMENT_TYPE.remove(entity);
+        if (!isLoadedFromDisk && isValidForParrotConversion(entity, serverLevel, spawnReason)) {
             EntitySpawnReason validatedSpawnReason = validateSpawnReason(spawnReason);
-            mob.convertTo(ModRegistry.PARROT_ENTITY_TYPE.value(),
-                    ConversionParams.single(mob, false, false),
-                    (VibrantParrot parrot) -> {
-                        DifficultyInstance difficulty = serverLevel.getCurrentDifficultyAt(mob.blockPosition());
-                        parrot.finalizeSpawn(serverLevel, difficulty, validatedSpawnReason, null);
+            parrot.convertTo(ModRegistry.PARROT_ENTITY_TYPE.value(),
+                    ConversionParams.single(parrot, false, false),
+                    (VibrantParrot vibrantParrot) -> {
+                        DifficultyInstance difficulty = serverLevel.getCurrentDifficultyAt(parrot.blockPosition());
+                        vibrantParrot.finalizeSpawn(serverLevel, difficulty, validatedSpawnReason, null);
                     });
         }
     }
@@ -33,8 +38,8 @@ public class ParrotSpawningHandler {
             return false;
         }
 
-        // Tamed parrots are re-created when dismounting a shoulder; make sure to never convert them.
-        if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
+        // Tamed or named parrots are a player's pet; make sure to never convert them.
+        if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame() || entity.hasCustomName()) {
             return false;
         }
 
