@@ -133,6 +133,7 @@ public class ModRegistry {
                     }))
             .build(VibrantParrots.id("egg_time"));
     public static final DataAttachmentType<Entity, Boolean> FRESHLY_SPAWNED_ATTACHMENT_TYPE = DataAttachmentRegistry.<Boolean>entityBuilder()
+            .persistent(Codec.BOOL)
             .build(VibrantParrots.id("freshly_spawned"));
 
     public static void bootstrap() {
