@@ -2,7 +2,7 @@ package fuzs.vibrantparrots.common.data.tags;
 
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
-import fuzs.vibrantparrots.common.init.ModRegistry;
+import fuzs.vibrantparrots.common.init.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.DamageTypeTags;
@@ -16,6 +16,6 @@ public class ModDamageTypeTagsProvider extends AbstractTagsProvider<DamageType> 
 
     @Override
     public void addTags(HolderLookup.Provider registries) {
-        this.tag(ModRegistry.DISMOUNTS_PARROTS_DAMAGE_TYPE_TAG).addTag(DamageTypeTags.PANIC_CAUSES);
+        this.tag(ModTags.DamageTypes.DISMOUNTS_PARROTS_DAMAGE_TYPE_TAG).addTag(DamageTypeTags.PANIC_CAUSES);
     }
 }

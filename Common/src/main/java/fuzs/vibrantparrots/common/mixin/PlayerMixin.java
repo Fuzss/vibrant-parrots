@@ -1,7 +1,7 @@
 package fuzs.vibrantparrots.common.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import fuzs.vibrantparrots.common.init.ModRegistry;
+import fuzs.vibrantparrots.common.init.ModTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -22,6 +22,6 @@ abstract class PlayerMixin extends LivingEntity {
                        at = @At(value = "INVOKE",
                                 target = "Lnet/minecraft/world/entity/player/Player;removeEntitiesOnShoulder()V"))
     public boolean hurtServer(Player player, ServerLevel serverLevel, DamageSource damageSource, float damageAmount) {
-        return damageSource.is(ModRegistry.DISMOUNTS_PARROTS_DAMAGE_TYPE_TAG);
+        return damageSource.is(ModTags.DamageTypes.DISMOUNTS_PARROTS_DAMAGE_TYPE_TAG);
     }
 }

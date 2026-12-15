@@ -4,8 +4,7 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import fuzs.puzzleslib.common.api.attachment.v4.DataAttachmentRegistry;
 import fuzs.puzzleslib.common.api.attachment.v4.DataAttachmentType;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.puzzleslib.common.api.network.v4.PlayerSet;
 import fuzs.vibrantparrots.common.VibrantParrots;
 import fuzs.vibrantparrots.common.world.entity.animal.parrot.ParrotVariant;
@@ -18,13 +17,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.parrot.Parrot;
 import net.minecraft.world.item.CreativeModeTab;
@@ -97,6 +95,7 @@ public class ModRegistry {
                 return REGISTRIES.registerItem(name,
                         ParrotEggItem::new,
                         () -> new Item.Properties().stacksTo(16)
+                                .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE)
                                 .delayedComponent(PARROT_VARIANT_DATA_COMPONENT_TYPE.value(),
                                         (HolderLookup.Provider context) -> {
                                             HolderLookup.RegistryLookup<ParrotVariant> parrotVariantLookup = context.lookupOrThrow(
@@ -106,14 +105,8 @@ public class ModRegistry {
             });
     public static final Holder.Reference<CreativeModeTab> CREATIVE_MODE_TAB = REGISTRIES.registerCreativeModeTab(
             PARROT_CAGE_ITEM);
-    public static final ResourceKey<LootTable> PARROT_LAY_LOOT_TABLE = REGISTRIES.registerLootTable(
+    public static final ResourceKey<LootTable> PARROT_LAY_LOOT_TABLE = REGISTRIES.key(Registries.LOOT_TABLE,
             "gameplay/parrot_lay");
-
-    static final TagFactory TAGS = TagFactory.make(VibrantParrots.MOD_ID);
-    public static final TagKey<Item> PARROT_EGGS_ITEM_TAG = TAGS.registerItemTag("parrot_eggs");
-    public static final TagKey<EntityType<?>> PARROT_ENTITY_TAG = TAGS.registerEntityTypeTag("parrot");
-    public static final TagKey<DamageType> DISMOUNTS_PARROTS_DAMAGE_TYPE_TAG = TAGS.registerDamageTypeTag(
-            "dismounts_parrots");
 
     public static final DataAttachmentType<Entity, Optional<Holder<ParrotVariant>>> LEFT_SHOULDER_PARROT_ATTACHMENT_TYPE = DataAttachmentRegistry.<Optional<Holder<ParrotVariant>>>entityBuilder()
             .defaultValue(EntityTypeIds.PLAYER, Optional.empty())

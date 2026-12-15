@@ -11,5 +11,6 @@ multiloader {
         mixin(
             "ParrotMixin", "PlayerMixin", "ServerPlayerMixin", "ShoulderRidingEntityMixin", "SpawnEggItemMixin"
         )
+        clientMixin("EntityRenderersMixin")
     }
 }

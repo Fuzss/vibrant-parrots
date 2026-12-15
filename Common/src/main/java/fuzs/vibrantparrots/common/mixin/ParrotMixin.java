@@ -5,6 +5,7 @@ import fuzs.vibrantparrots.common.VibrantParrots;
 import fuzs.vibrantparrots.common.config.ServerConfig;
 import fuzs.vibrantparrots.common.handler.ParrotBehaviorHandler;
 import fuzs.vibrantparrots.common.init.ModRegistry;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -211,6 +212,6 @@ abstract class ParrotMixin extends ShoulderRidingEntity implements Bucketable {
 
     @Override
     public SoundEvent getPickupSound() {
-        return SoundEvents.CHAIN_PLACE;
+        return SoundEvents.CHAIN.placeSound().map(Holder::value).orElse(null);
     }
 }

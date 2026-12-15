@@ -3,6 +3,7 @@ package fuzs.vibrantparrots.common.data.tags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
 import fuzs.vibrantparrots.common.init.ModRegistry;
+import fuzs.vibrantparrots.common.init.ModTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -17,8 +18,8 @@ public class ModItemTagsProvider extends AbstractTagsProvider<Item> {
 
     @Override
     public void addTags(HolderLookup.Provider registries) {
-        this.tag(ModRegistry.PARROT_EGGS_ITEM_TAG)
+        this.tag(ModTags.Items.PARROT_EGGS_ITEM_TAG)
                 .addAll(ModRegistry.PARROT_EGG_ITEM.map(Holder.Reference::key).asList());
-        this.tag(ItemTags.EGGS).addTag(ModRegistry.PARROT_EGGS_ITEM_TAG);
+        this.tag(ItemTags.EGGS).addTag(ModTags.Items.PARROT_EGGS_ITEM_TAG);
     }
 }

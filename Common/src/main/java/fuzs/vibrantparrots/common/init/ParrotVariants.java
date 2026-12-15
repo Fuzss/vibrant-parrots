@@ -41,7 +41,7 @@ public class ParrotVariants {
             Either.right(BLACK));
 
     private static ResourceKey<ParrotVariant> register(String path) {
-        return ModRegistry.REGISTRIES.makeResourceKey(ModRegistry.PARROT_VARIANT_REGISTRY, path);
+        return ModRegistry.REGISTRIES.key(ModRegistry.PARROT_VARIANT_REGISTRY, path);
     }
 
     public static void bootstrap(BootstrapContext<ParrotVariant> context) {
