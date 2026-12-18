@@ -70,7 +70,7 @@ public class ModRegistry {
                         .eyeHeight(0.54F)
                         .passengerAttachments(0.4625F)
                         .clientTrackingRange(8)
-                        .build(EntityTypes.PARROT.builtInRegistryHolder().key());
+                        .build(EntityTypeIds.PARROT);
             });
     /**
      * @see EntityType#EGG
